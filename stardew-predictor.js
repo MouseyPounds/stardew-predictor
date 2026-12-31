@@ -3538,7 +3538,6 @@ window.onload = function () {
 				// some other things that 1.6 adds/changes are good to put here
 				save.timesFedRaccoons = Number($(xmlDoc).find("SaveGame > timesFedRaccoons").text()),
 				save.useLegacyRandom = ($(xmlDoc).find('useLegacyRandom').text() === 'true');
-				save.geodeContents[275].push("_Book_Artifact");
 			} else if (compareSemVer(save.version, "1.3") >= 0) {
 				save.mp_ids.push(bigInt($(xmlDoc).find('SaveGame > player > UniqueMultiplayerID').text()));
 				save.geodesCracked.push(Number($(xmlDoc).find('SaveGame > player > stats > geodesCracked').text()));
@@ -3784,6 +3783,11 @@ window.onload = function () {
 		wasChanged.ccComplete = overrideSaveData("ccComplete", "ccComplete", "cc", "bool");
 		wasChanged.jojaComplete = overrideSaveData("jojaComplete", "jojaComplete", "jc", "bool");
 		wasChanged.qiCropsActive = overrideSaveData("qiCropsActive", "qiCropsActive", "qc", "bool");
+
+		// 1.6 adds Treasure Appraisal Guide to Artifact Troves; apply after XML parsing and URL overrides
+		if (compareSemVer(save.version, "1.6") >= 0) {
+			save.geodeContents[275].push("_Book_Artifact");
+		}
 
 		// It is easier to deal with the guaranteed red cabbage if we knew the value on day 1 of the save.
 		// We reverse-engineer the original value unless URL parameter forces us to reroll.
